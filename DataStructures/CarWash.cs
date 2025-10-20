@@ -5,6 +5,7 @@ public static class CarWash
     
     public static void CarWashApp()
     {
+        int id = 1;
         Queue<Car> carQueue = new Queue<Car>();
         // list of washed car and still pending
         Stack<Car> carStack = new Stack<Car>();
@@ -23,13 +24,12 @@ public static class CarWash
             switch (action)
             {
                 case "1":
-                    var lastCar = carQueue.Count;
+                    
                     Console.Write("Car Name: ");
                     string carName = Console.ReadLine();
-                    Console.Write("Car Color");
+                    Console.Write("Car Color: ");
                     string carColor = Console.ReadLine();
-                    int id = lastCar + 1;
-                    carQueue.Enqueue( new Car(id, carName, carColor));
+                    carQueue.Enqueue( new Car(id++, carName, carColor));
                     break;
                 case "2":
                     if (carQueue.Count == 0)
